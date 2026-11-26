@@ -955,6 +955,15 @@ class TestCommands(unittest.TestCase):
         self.assertEqual('item replace block 1 ~2 ^3 hotbar.0 from entity @s b',
                          str(item().replace((1, r(2), d(3)), 'hotbar.0').from_(s(), 'b')))
         self.assertEqual('$item modify entity @s $(slot) $(mod)', str(item().modify(s(), Arg('slot'), Arg('mod'))))
+        self.assertEqual('item override block 1 ~2 ^3 hotbar.0 with air',
+                         str(item().override((1, r(2), d(3)), 'hotbar.0').with_('air')))
+        self.assertEqual('item override block 1 ~2 ^3 hotbar.0 from entity @s b',
+                         str(item().override((1, r(2), d(3)), 'hotbar.0').from_(s(), 'b')))
+        self.assertEqual('item fill block 1 ~2 ^3 hotbar.0 with air',
+                         str(item().fill((1, r(2), d(3)), 'hotbar.0').with_('air')))
+        self.assertEqual('item fill block 1 ~2 ^3 hotbar.0 from entity @s b',
+                         str(item().fill((1, r(2), d(3)), 'hotbar.0').from_(s(), 'b')))
+
 
     def test_kill_command(self):
         self.assertEqual('kill', kill())

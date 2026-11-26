@@ -2026,7 +2026,7 @@ class _FunctionMod(Command):
         return str(self)
 
 
-class _ItemReplace(Command):
+class _ItemWithOrFrom(Command):
     @_fluent
     def with_(self, item: EntityDef, count: int = None) -> str:
         self._add('with', as_entity(item))
@@ -2049,9 +2049,19 @@ class _ItemMod(Command):
         return str(self)
 
     @_fluent
-    def replace(self, target: ItemTarget, slot: StrOrArg) -> _ItemReplace:
+    def replace(self, target: ItemTarget, slot: StrOrArg) -> _ItemWithOrFrom:
         self._add('replace', as_data_target(target), as_slot(slot))
-        return self._start(_ItemReplace())
+        return self._start(_ItemWithOrFrom())
+
+    @_fluent
+    def override(self, target: ItemTarget, slot: StrOrArg):
+        self._add('override', as_data_target(target), as_slot(slot))
+        return self._start(_ItemWithOrFrom())
+
+    @_fluent
+    def fill(self, target: ItemTarget, slot: StrOrArg):
+        self._add('fill', as_data_target(target), as_slot(slot))
+        return self._start(_ItemWithOrFrom())
 
 
 class _LootSource(Command):
